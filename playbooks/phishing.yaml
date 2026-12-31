@@ -1,0 +1,12 @@
+name: phishing-triage
+description: Triage a reported phishing email and extract indicators.
+trigger:
+  alert_title_contains: "phishing"
+steps:
+  - id: triage
+    agent: triage
+  - id: enrich_domain
+    tool: connector.enrich
+    with: { entity: "{{ alert.raw.domain }}" }
+  - id: report
+    agent: report

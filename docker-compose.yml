@@ -1,0 +1,12 @@
+services:
+  openaisoc:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    command: ["python", "-m", "openaisoc.cli", "demo", "--provider", "mock"]
+    ports:
+      - "8000:8000"

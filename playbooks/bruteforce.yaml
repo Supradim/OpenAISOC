@@ -1,0 +1,15 @@
+name: brute-force-response
+description: Respond to repeated failed logins from a single source IP.
+trigger:
+  alert_title_contains: "failed logins"
+steps:
+  - id: triage
+    agent: triage
+  - id: enrich_ip
+    tool: connector.enrich
+    with: { entity: "{{ alert.raw.src_ip }}" }
+  - id: block
+    action: block_ip
+    with: { target: "{{ alert.raw.src_ip }}" }
+    risk: medium
+    approval: required

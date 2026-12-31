@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openaisoc"
+version = "0.0.1"
+description = "Open-source AI Security Operations Center - let AI run your security platform"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "OpenAISOC Contributors" }]
+keywords = ["soc", "ai", "security", "siem", "llm", "agent", "llmops", "incident-response"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+openaisoc = "openaisoc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openaisoc*"]
